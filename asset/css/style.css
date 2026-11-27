@@ -1,0 +1,716 @@
+/* ==========================================================================
+   ComPit 공통 및 페이지별 스타일시트
+   - 외부 프레임워크 없이 순수 CSS로 작성되었습니다.
+   - 색상, 글자 크기, 여백 등은 아래 :root 변수에서 쉽게 수정할 수 있습니다.
+   ========================================================================== */
+
+/* 1. CSS 변수 (:root) - 디자인 커스터마이징 영역 */
+:root {
+    /* [색상 설정] */
+    --color-bg: #f8fafc;              /* 전체 페이지 배경색 (밝은 회백색) */
+    --color-surface: #ffffff;         /* 카드 및 본문 박스 배경색 */
+    --color-surface-sub: #f1f5f9;     /* 보조 배경색 (표 첫 번째 열 등) */
+    --color-primary: #1d4ed8;         /* 메인 포인트 색상 (파란색) */
+    --color-primary-hover: #1e40af;   /* 버튼·링크 호버 시 진한 파란색 */
+    --color-primary-light: #eff6ff;   /* 연한 파란색 강조 배경 */
+    --color-heading: #0f172a;         /* 제목 글자색 */
+    --color-text: #1e293b;            /* 본문 기본 글자색 */
+    --color-text-muted: #475569;      /* 부연 설명 및 보조 글자색 */
+    --color-border: #cbd5e1;          /* 기본 테두리 색상 */
+    --color-border-light: #e2e8f0;    /* 카드 내부 구분선 색상 */
+
+    /* [글꼴 및 크기 설정] */
+    --font-sans: 'Malgun Gothic', '맑은 고딕', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    --font-size-base: 16px;           /* 기본 본문 글자 크기 */
+    --line-height-base: 1.7;          /* 기본 줄 간격 */
+
+    /* [레이아웃 및 여백 설정] */
+    --max-width: 1120px;              /* 본문 최대 너비 */
+    --radius-sm: 6px;                 /* 작은 요소 모서리 둥글기 */
+    --radius-md: 8px;                 /* 카드 및 박스 모서리 둥글기 */
+    --space-xs: 8px;
+    --space-sm: 12px;
+    --space-md: 20px;
+    --space-lg: 32px;
+    --space-xl: 48px;
+}
+
+/* 2. 기본 초기화 (Reset & Base) */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    font-size: var(--font-size-base);
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    font-family: var(--font-sans);
+    line-height: var(--line-height-base);
+    word-break: keep-all;
+    overflow-x: hidden;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+h1, h2, h3, h4, p, ul, ol {
+    margin-top: 0;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+/* 키보드 접근성 포커스 스타일 */
+a:focus-visible,
+button:focus-visible {
+    outline: 3px solid var(--color-primary);
+    outline-offset: 2px;
+}
+
+/* 3. 공통 레이아웃 컨테이너 */
+.container {
+    width: 100%;
+    min-width: 0;
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: var(--space-lg) var(--space-md) var(--space-xl);
+    flex: 1;
+}
+
+.container > section,
+.guide-summary,
+.guide-body,
+.game-detail-info,
+.spec-card,
+.game-card {
+    min-width: 0;
+}
+
+/* 페이지 상단 소개 영역 */
+.page-intro {
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border-light);
+    border-radius: var(--radius-md);
+    padding: var(--space-lg) var(--space-md);
+    margin-bottom: var(--space-lg);
+    text-align: center;
+}
+
+.page-title {
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: var(--color-heading);
+    margin-bottom: var(--space-xs);
+    line-height: 1.35;
+}
+
+.page-desc {
+    color: var(--color-text-muted);
+    font-size: 1.05rem;
+    max-width: 680px;
+    margin: 0 auto;
+}
+
+/* 4. 헤더 및 내비게이션 (모든 페이지 공통) */
+.site-header {
+    background-color: var(--color-surface);
+    border-bottom: 1px solid var(--color-border);
+}
+
+.header-inner {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: 14px var(--space-md);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-md);
+    flex-wrap: wrap;
+}
+
+.site-brand {
+    margin: 0;
+    font-size: 1.5rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+}
+
+.site-brand a {
+    color: var(--color-primary);
+    text-decoration: none;
+}
+
+.site-nav {
+    display: flex;
+    align-items: center;
+}
+
+.nav-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+.nav-link {
+    display: inline-block;
+    padding: 8px 14px;
+    color: var(--color-text);
+    text-decoration: none;
+    font-size: 0.95rem;
+    font-weight: 500;
+    border-radius: var(--radius-sm);
+    transition: color 0.15s ease, background-color 0.15s ease;
+}
+
+.nav-link:hover {
+    color: var(--color-primary);
+    background-color: var(--color-primary-light);
+}
+
+/* 현재 선택된 메뉴 시각적 강조 */
+.nav-link.active,
+.nav-link[aria-current="page"] {
+    color: var(--color-primary);
+    background-color: var(--color-primary-light);
+    font-weight: 700;
+    box-shadow: inset 0 -2px 0 var(--color-primary);
+}
+
+/* 5. 버튼 및 공통 링크 컴포넌트 */
+.btn {
+    display: inline-block;
+    padding: 10px 20px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    text-align: center;
+    text-decoration: none;
+    border-radius: var(--radius-sm);
+    border: 1px solid transparent;
+    cursor: pointer;
+    transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.btn-primary {
+    background-color: var(--color-primary);
+    color: #ffffff;
+}
+
+.btn-primary:hover {
+    background-color: var(--color-primary-hover);
+}
+
+.back-link {
+    display: inline-block;
+    margin-bottom: var(--space-md);
+    padding: 6px 12px;
+    color: var(--color-text-muted);
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 600;
+    transition: color 0.15s ease, border-color 0.15s ease;
+}
+
+.back-link:hover {
+    color: var(--color-primary);
+    border-color: var(--color-primary);
+}
+
+/* 6. 메인 페이지 (index.html) - 추천 견적 */
+.section-header {
+    margin-bottom: var(--space-lg);
+}
+
+.section-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--color-heading);
+    margin-bottom: 6px;
+}
+
+.section-subtitle {
+    color: var(--color-text-muted);
+    margin-bottom: 0;
+}
+
+/* 용도별 견적 그룹 (사무용 / 작업용 / 게임용) */
+.category-group {
+    margin-bottom: var(--space-xl);
+}
+
+.category-heading {
+    border-left: 4px solid var(--color-primary);
+    padding-left: 14px;
+    margin-bottom: var(--space-md);
+}
+
+.category-title {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--color-heading);
+    margin-bottom: 4px;
+}
+
+.category-desc {
+    font-size: 0.95rem;
+    color: var(--color-text-muted);
+    margin-bottom: 0;
+}
+
+/* 견적 카드 그리드 */
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: var(--space-md);
+}
+
+.spec-card {
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-top: 3px solid var(--color-primary);
+    border-radius: var(--radius-md);
+    padding: 22px;
+    display: flex;
+    flex-direction: column;
+}
+
+.spec-card-title {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--color-heading);
+    margin-bottom: 14px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--color-border-light);
+}
+
+/* 부품 사양 목록 */
+.spec-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.spec-list li {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--color-border-light);
+    font-size: 0.93rem;
+}
+
+.spec-list li:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.spec-label {
+    color: var(--color-text-muted);
+    font-weight: 600;
+    flex-shrink: 0;
+}
+
+.spec-value {
+    color: var(--color-text);
+    text-align: right;
+}
+
+/* 하단 게임별 견적 유도 박스 */
+.cta-box {
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    padding: var(--space-lg) var(--space-md);
+    text-align: center;
+    margin-top: var(--space-lg);
+}
+
+.cta-box h2 {
+    font-size: 1.35rem;
+    color: var(--color-heading);
+    margin-bottom: var(--space-xs);
+}
+
+.cta-box p {
+    color: var(--color-text-muted);
+    margin-bottom: var(--space-md);
+}
+
+/* 7. 견적 가이드 페이지 (guide.html) - 컴퓨터 부품 소개 */
+.guide-section {
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    padding: 28px;
+    margin-bottom: var(--space-md);
+}
+
+.guide-overview {
+    display: flex;
+    align-items: flex-start;
+    gap: 24px;
+    padding-bottom: var(--space-md);
+    margin-bottom: var(--space-md);
+    border-bottom: 1px solid var(--color-border-light);
+}
+
+.guide-img-box {
+    width: 140px;
+    height: 140px;
+    flex-shrink: 0;
+    border: 1px solid var(--color-border-light);
+    border-radius: var(--radius-sm);
+    background-color: #ffffff;
+    padding: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.guide-img-box img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+}
+
+.guide-summary h2 {
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: var(--color-primary);
+    margin-bottom: 10px;
+}
+
+.guide-body {
+    max-width: 78ch;
+}
+
+.guide-section h3 {
+    font-size: 1.08rem;
+    font-weight: 700;
+    color: var(--color-heading);
+    margin-top: var(--space-md);
+    margin-bottom: var(--space-xs);
+    padding-left: 10px;
+    border-left: 3px solid var(--color-primary);
+}
+
+.guide-section p {
+    margin-bottom: var(--space-sm);
+    color: var(--color-text);
+}
+
+.guide-section ul {
+    background-color: var(--color-bg);
+    border: 1px solid var(--color-border-light);
+    border-radius: var(--radius-sm);
+    padding: 14px 20px 14px 36px;
+    margin: var(--space-sm) 0 var(--space-md);
+}
+
+.guide-section li {
+    margin-bottom: 6px;
+}
+
+.guide-section li:last-child {
+    margin-bottom: 0;
+}
+
+/* 8. 게임으로 찾아보는 견적 페이지 (gamefind.html) */
+.game-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: var(--space-md);
+}
+
+.game-card {
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.game-card-img {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    display: block;
+    border-bottom: 1px solid var(--color-border-light);
+}
+
+.game-card-body {
+    padding: var(--space-md);
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.game-card-title {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--color-heading);
+    margin-bottom: 10px;
+}
+
+.game-card-desc {
+    color: var(--color-text-muted);
+    font-size: 0.95rem;
+    margin-bottom: var(--space-md);
+    flex: 1;
+}
+
+.game-card-body .btn {
+    width: 100%;
+}
+
+/* 9. 게임별 상세 견적 페이지 (specification/*.html) & 공통 테이블 */
+.game-detail-hero {
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    padding: 24px;
+    margin-bottom: var(--space-lg);
+    display: flex;
+    align-items: center;
+    gap: 24px;
+}
+
+.game-detail-img {
+    width: 280px;
+    max-width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--color-border-light);
+    flex-shrink: 0;
+}
+
+.game-detail-info h2 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--color-heading);
+    margin-bottom: 10px;
+}
+
+.game-detail-info p {
+    color: var(--color-text-muted);
+    margin-bottom: 0;
+}
+
+.table-section-title {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--color-heading);
+    margin-bottom: var(--space-sm);
+}
+
+/* 표 가로 스크롤 보호 래퍼 */
+.table-wrap {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    margin-bottom: var(--space-md);
+}
+
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.95rem;
+    min-width: 580px;
+}
+
+.data-table th,
+.data-table td {
+    padding: 13px 16px;
+    border-bottom: 1px solid var(--color-border-light);
+    border-right: 1px solid var(--color-border-light);
+    text-align: left;
+    vertical-align: middle;
+}
+
+.data-table th:last-child,
+.data-table td:last-child {
+    border-right: none;
+}
+
+.data-table tr:last-child td {
+    border-bottom: none;
+}
+
+.data-table thead th {
+    background-color: var(--color-primary);
+    color: #ffffff;
+    font-weight: 700;
+    border-bottom: 2px solid var(--color-primary-hover);
+    border-right-color: rgba(255, 255, 255, 0.2);
+}
+
+.data-table tbody tr:nth-child(even) {
+    background-color: #f8fafc;
+}
+
+.data-table tbody tr:hover {
+    background-color: var(--color-primary-light);
+}
+
+.data-table td:first-child {
+    font-weight: 700;
+    color: var(--color-heading);
+    background-color: var(--color-surface-sub);
+    width: 120px;
+}
+
+/* 가격 행 강조 */
+.data-table tr.price-row td {
+    background-color: var(--color-primary-light);
+    color: var(--color-primary-hover);
+    font-weight: 700;
+}
+
+.data-table tr.price-row td:first-child {
+    color: var(--color-heading);
+}
+
+/* 10. 푸터 (모든 페이지 공통) */
+.site-footer {
+    background-color: var(--color-surface);
+    border-top: 1px solid var(--color-border);
+    padding: 24px var(--space-md);
+    margin-top: auto;
+}
+
+.footer-inner {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-md);
+    flex-wrap: wrap;
+    font-size: 0.9rem;
+    color: var(--color-text-muted);
+}
+
+.footer-brand {
+    font-weight: 700;
+    color: var(--color-heading);
+}
+
+.footer-links {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.footer-links a {
+    color: var(--color-text-muted);
+    text-decoration: none;
+}
+
+.footer-links a:hover {
+    color: var(--color-primary);
+    text-decoration: underline;
+}
+
+/* 11. 반응형 디자인 (태블릿 & 스마트폰) */
+
+/* 노트북 / 태블릿 이하 (900px 이하) */
+@media (max-width: 900px) {
+    .game-detail-hero {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .game-detail-img {
+        width: 100%;
+        max-width: 420px;
+    }
+}
+
+/* 모바일 (640px 이하) */
+@media (max-width: 640px) {
+    .container {
+        padding: var(--space-md) 14px var(--space-lg);
+    }
+
+    .card-grid,
+    .game-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .header-inner {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+        padding: 12px 14px;
+    }
+
+    .nav-list {
+        gap: 4px;
+    }
+
+    .nav-link {
+        padding: 6px 10px;
+        font-size: 0.88rem;
+    }
+
+    .page-intro {
+        padding: var(--space-md) 16px;
+        text-align: left;
+    }
+
+    .page-title {
+        font-size: 1.4rem;
+    }
+
+    .guide-section {
+        padding: 20px 16px;
+    }
+
+    .guide-overview {
+        flex-direction: column;
+        gap: 14px;
+    }
+
+    .guide-img-box {
+        width: 120px;
+        height: 120px;
+    }
+
+    .spec-list li {
+        flex-direction: column;
+        gap: 2px;
+    }
+
+    .spec-value {
+        text-align: left;
+    }
+
+    .footer-inner {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+}
